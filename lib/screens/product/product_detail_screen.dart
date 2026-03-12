@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../providers/cart_provider.dart';
 import '../../providers/wishlist_provider.dart';
 import '../../providers/auth_provider.dart';
+import '../checkout_screen.dart';
 
 class ProductDetailScreen extends StatelessWidget {
   final String productId;
@@ -35,7 +36,6 @@ class ProductDetailScreen extends StatelessWidget {
       backgroundColor: const Color(0xFFF5F7FA),
       body: CustomScrollView(
         slivers: [
-          // App Bar with Image
           SliverAppBar(
             expandedHeight: 300,
             pinned: true,
@@ -104,7 +104,6 @@ class ProductDetailScreen extends StatelessWidget {
             ),
           ),
 
-          // Product Details
           SliverToBoxAdapter(
             child: Container(
               decoration: const BoxDecoration(
@@ -115,7 +114,7 @@ class ProductDetailScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Category + Likes Row
+                  // Category + Likes
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -137,7 +136,6 @@ class ProductDetailScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      // Like Button
                       GestureDetector(
                         onTap: () async {
                           final uid = auth.user?.uid;
@@ -305,7 +303,7 @@ class ProductDetailScreen extends StatelessWidget {
         ],
       ),
 
-      // Bottom Add to Cart
+      // Bottom Buttons
       bottomNavigationBar: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
@@ -359,7 +357,41 @@ class ProductDetailScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: 8),
+
+            // Buy Now Button
+            Expanded(
+              child: SizedBox(
+                height: 50,
+                child: ElevatedButton.icon(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => CheckoutScreen(
+                        productId: productId,
+                        title: title,
+                        price: price,
+                        imageUrl: imageUrl,
+                      ),
+                    ),
+                  ),
+                  icon: const Icon(Icons.flash_on, size: 18),
+                  label: const Text(
+                    'Buy Now',
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.orange,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
 
             // Add to Cart Button
             Expanded(
@@ -381,10 +413,10 @@ class ProductDetailScreen extends StatelessWidget {
                       ),
                     );
                   },
-                  icon: const Icon(Icons.shopping_cart_outlined),
+                  icon: const Icon(Icons.shopping_cart_outlined, size: 18),
                   label: const Text(
                     'Add to Cart',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF6A11CB),
