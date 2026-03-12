@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "931500616439",
+    "project_id": "shop-social-app-28ca0",
+    "storage_bucket": "shop-social-app-28ca0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:931500616439:android:7820ed5b1f1433624ac1f2",
+        "android_client_info": {
+          "package_name": "com.example.shop_social"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCD7yxvsnYwQ7CuTMBYmgggZ9TRODZTZpk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
